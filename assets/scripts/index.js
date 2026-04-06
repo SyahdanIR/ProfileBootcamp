@@ -80,26 +80,26 @@ projectData.addEventListener("submit", function (e) {
 
 // render list project
 function renderProjects() {
-  projectList.innerHTML = "";
-
-  for (let i = 0; i < projects.length; i++) {
-    projectList.innerHTML += `
+  projectList.innerHTML = projects
+    .map((project) => {
+      return `
       <div class="card" style="width: 18rem">
         <div class="card-body">
-          <h5 class="card-title">${projects[i].projectName}</h5>
+          <h5 class="card-title">${project.projectName}</h5>
           <h6 class="card-subtitle mb-2 text-body-secondary">
-            ${projects[i].startDate} - ${projects[i].endDate}
+            ${project.startDate} - ${project.endDate}
           </h6>
           <p class="card-text">
-            ${projects[i].description}
+            ${project.description}
           </p>
           <div class="d-flex gap-2">
-              <a href="#" class="btn btn-primary">Edit</a>
-              <button class="btn btn-danger" onclick="deleteProject(${projects[i].id})">Delete</button>
-              <a href="detail-project.html?id=${projects[i].id}" class="btn btn-info">More</a>
-            </div>
+            <a href="#" class="btn btn-primary">Edit</a>
+            <button class="btn btn-danger" onclick="deleteProject(${project.id})">Delete</button>
+            <a href="detail-project.html?id=${project.id}" class="btn btn-info">More</a>
+          </div>
         </div>
       </div>
-    `;
-  }
+      `;
+    })
+    .join("");
 }
